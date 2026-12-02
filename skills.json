@@ -571,7 +571,13 @@
       ],
       "repository": "https://github.com/HiAPIAI/hiapi-2d-to-3d-video-skill",
       "version": "0.8.1",
-      "updatePolicy": null,
+      "updatePolicy": {
+        "latestVersion": "0.8.1",
+        "minimumVersion": "0.8.1",
+        "updateCommand": "npx -y github:HiAPIAI/hiapi-2d-to-3d-video-skill -y",
+        "notice": "HiAPI Animation Forge 0.8.1 sends the current Kling field audio (not sound), sends 4K as 4k, and no longer sends seed / nsfw_checker to seedance-2.0.",
+        "requiredNotice": "HiAPI Animation Forge 0.8.0 sends sound to kling-3.0-omni/image-to-video, which the API now rejects, so every Kling submission fails. Update to 0.8.1 before creating more tasks."
+      },
       "install": {
         "openclaw": "openclaw skills add https://github.com/HiAPIAI/hiapi-2d-to-3d-video-skill",
         "codex": "npx -y github:HiAPIAI/hiapi-2d-to-3d-video-skill --codex",
