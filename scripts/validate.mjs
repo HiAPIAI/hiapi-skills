@@ -180,8 +180,8 @@ async function main() {
   if (image26.skillsCli?.afterPublication !== "npx skills add HiAPIAI/hiapi-gpt-image-2-6-skill --skill hiapi-gpt-image-2-6") {
     throw new Error("hiapi-gpt-image-2-6.skillsCli.afterPublication must use the official Skills CLI command");
   }
-  if (image26.updatePolicy?.latestVersion !== image26.version || image26.updatePolicy?.minimumVersion !== "1.0.0") {
-    throw new Error("hiapi-gpt-image-2-6.updatePolicy must publish the current version with a minimum of 1.0.0");
+  if (image26.updatePolicy?.latestVersion !== image26.version || image26.updatePolicy?.minimumVersion !== "1.0.3") {
+    throw new Error("hiapi-gpt-image-2-6.updatePolicy must publish the current version with a minimum of 1.0.3");
   }
   for (const capability of ["text-to-image", "image-to-image", "svg", "gif", "mask-editing", "signed-auto-update"]) {
     if (!image26.capabilities?.includes(capability)) {
