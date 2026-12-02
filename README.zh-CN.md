@@ -55,7 +55,7 @@ HiAPI 是为开发者打造的 AI API 平台：一个 API，所有 AI 模型。�
 | Seedream 5.0 Pro | 图内文字与招牌、毛笔字海报、写实人像、参考图改图与多图融合 | `seedream-5.0-pro` | [hiapi-seedream-5-0-pro-skill](https://github.com/HiAPIAI/hiapi-seedream-5-0-pro-skill) |
 | Seedance 2.5 Video | 最长 30 秒文生/图生/参考生视频、按模式支持 480p/720p/1080p、原生音频、付费任务恢复与质检 | `seedance-2.5/*` | [hiapi-seedance-2-5-video-skill](https://github.com/HiAPIAI/hiapi-seedance-2-5-video-skill) |
 | Seedance 2.0 Video | 文生视频、图生视频、电影感片段、产品视频、分镜 | `seedance-2.0` | [hiapi-seedance-2-0-video-skill](https://github.com/HiAPIAI/hiapi-seedance-2-0-video-skill) |
-| HappyHorse 1.0 Video | 轻量文生视频草稿、短视频、广告概念 | `happyhorse-1-0` | [hiapi-happyhorse-1-0-video-skill](https://github.com/HiAPIAI/hiapi-happyhorse-1-0-video-skill) |
+| HappyHorse 1.0 Video | 轻量文生视频草稿、短视频、广告概念 | `happyhorse-1.0` | [hiapi-happyhorse-1-0-video-skill](https://github.com/HiAPIAI/hiapi-happyhorse-1-0-video-skill) |
 | Video Prompt Generator | 把简报、链接、调研主题写成分镜级的 Seedance/HappyHorse 提示词，生成前用 | —（纯提示词，不调模型） | [hiapi-video-prompt-generator-skill](https://github.com/HiAPIAI/hiapi-video-prompt-generator-skill) |
 | Realistic Video Prompting | 手机、DV、VHS、Super 8、GoPro、监控、纪录片与去 AI 感提示词核对 | —（纯提示词或交接 Seedance） | [realistic-video-prompting](https://github.com/HiAPIAI/realistic-video-prompting) |
 | Image-to-Video Director | 从一张已确认静态图评估可行运镜、生成图生视频提示词并做运动质检 | —（模型无关工作流） | [hiapi-image-to-video-camera-motion-skill](https://github.com/HiAPIAI/hiapi-image-to-video-camera-motion-skill) |
@@ -112,7 +112,7 @@ HiAPI 是为开发者打造的 AI API 平台：一个 API，所有 AI 模型。�
 | 安装方式 | `git clone` 或 `openclaw skills add` 到 Agent 的 skills 目录 | 在 Agent 的 MCP 配置里加一段 JSON，不用 clone |
 | 网络路径 | 用户本机 → `api.hiapi.ai` 直连 | Agent → `mcp.hiapi.ai`（托管 MCP）→ `api.hiapi.ai` |
 | 适合 | 稳定、聚焦、单一模型的工作流——只生图，或只生视频 | 聊天 Agent 在一次会话里需要发现并调用多个 HiAPI 工具 |
-| 模型范围 | 一个生成 skill 对应一个模型家族（`gpt-image-2`、`seedance-2.5/*`、`seedance-2.0`、`happyhorse-1-0`），另有纯提示词 Skill | 暴露的所有 MCP 工具：`generate_image`、`generate_video`、`list_models` 等 |
+| 模型范围 | 一个生成 skill 对应一个模型家族（`gpt-image-2`、`seedance-2.5/*`、`seedance-2.0`、`happyhorse-1.0`），另有纯提示词 Skill | 暴露的所有 MCP 工具：`generate_image`、`generate_video`、`list_models` 等 |
 | 更新方式 | 仓库有新版本时你自己 pull | 托管模式，能力服务端更新 |
 | 客户端要求 | 任意能读取本地 skills 目录的 Agent | 客户端必须支持远程 MCP URL 和自定义 header（`Authorization: Bearer …`） |
 | 图片上传 | skill 脚本支持本地文件路径 | URL 上传——本地文件上传正在扩展中 |
