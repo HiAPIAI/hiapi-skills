@@ -124,8 +124,8 @@
         "manualDirectory": "hiapi-gpt-image-2"
       },
       "modelPage": {
-        "en": "https://hiapi.ai/en/models/gpt-image-2.gpt-image-2-image-to-image",
-        "zh": "https://hiapi.ai/zh/models/gpt-image-2.gpt-image-2-image-to-image"
+        "en": "https://hiapi.ai/en/models/gpt-image-2-text-to-image",
+        "zh": "https://hiapi.ai/zh/models/gpt-image-2-text-to-image"
       }
     },
     {
@@ -195,7 +195,7 @@
     {
       "id": "hiapi-gpt-image-2-6",
       "name": "HiAPI GPT Image 2.6",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "description": "Generate or edit images with GPT Image 2.6 Flare or Sunburst, including SVG and GIF output (text-to-image only) and mask or markup local edits; one model carries both quality and resolution, with prompts up to 32,000 characters.",
       "keywords": [
         "gpt-image-2.6",
@@ -218,11 +218,11 @@
       "status": "release",
       "publicInstall": "available",
       "updatePolicy": {
-        "latestVersion": "1.0.2",
-        "minimumVersion": "1.0.0",
+        "latestVersion": "1.0.3",
+        "minimumVersion": "1.0.3",
         "updateCommand": "npx -y github:HiAPIAI/hiapi-gpt-image-2-6-skill -y",
-        "notice": "GPT Image 2.6 skill 1.0.2 fixes --check-contract: the GIF frame_count and frame_duration_ms fields no longer carry schema defaults (the service still uses 9 frames and 200 ms when they are omitted); no generation or pricing changes. 1.0.0 added SVG and GIF output, masked local edits, dry-run cost estimates, and signed automatic updates within the 1.x line.",
-        "requiredNotice": "Run GPT Image 2.6 skill 1.0.0 or later. Automatic updates verify an Ed25519 signature before replacing files; set HIAPI_SKILL_AUTO_UPDATE=off to disable them."
+        "notice": "GPT Image 2.6 skill 1.0.3 follows the 2026-12-01 schema and prices: aspect_ratio is omitted unless you pass a ratio (auto is no longer accepted; omitted means 1:1), estimates now bill by framing × billed resolution tier, and the reference-image addon is $0.0066. 1.0.0 added SVG and GIF output, masked local edits, dry-run cost estimates, and signed automatic updates within the 1.x line.",
+        "requiredNotice": "Run GPT Image 2.6 skill 1.0.3 or later: 1.0.2 and earlier send aspect_ratio=auto when no ratio is given, which the API no longer accepts. Automatic updates verify an Ed25519 signature before replacing files; set HIAPI_SKILL_AUTO_UPDATE=off to disable them."
       },
       "autoUpdate": {
         "enabledByDefault": true,
@@ -327,12 +327,12 @@
         "reference-plus-output duration pricing"
       ],
       "repository": "https://github.com/HiAPIAI/hiapi-seedance-2-5-video-skill",
-      "version": "1.2.1",
+      "version": "1.2.2",
       "updatePolicy": {
-        "latestVersion": "1.2.1",
+        "latestVersion": "1.2.2",
         "minimumVersion": "1.2.0",
         "updateCommand": "npx -y github:HiAPIAI/hiapi-seedance-2-5-video-skill -y",
-        "notice": "Seedance 2.5 skill 1.2.1 fixes price estimates and contract checks: public endpoints moved to api.hiapi.ai.",
+        "notice": "Seedance 2.5 skill 1.2.2 fixes the model documentation links (seedance-2.5) and defaults to the api.hiapi.sh API host. 1.2.1 fixed price estimates and contract checks.",
         "requiredNotice": "Versions before 1.2.0 reject automatic reference-video duration and underestimate reference-video charges. Update to 1.2.0 before creating a new paid task. Existing task recovery and non-billing validation remain available."
       },
       "install": {
@@ -342,8 +342,8 @@
         "manualDirectory": "hiapi-seedance-2-5-video"
       },
       "modelPage": {
-        "en": "https://hiapi.ai/docs/models/video/seedance-2-5/",
-        "zh": "https://hiapi.ai/docs/zh/models/video/seedance-2-5/"
+        "en": "https://hiapi.ai/en/models/seedance-2.5-text-to-video",
+        "zh": "https://hiapi.ai/zh/models/seedance-2.5-text-to-video"
       }
     },
     {
@@ -363,13 +363,13 @@
         "visual storyboards"
       ],
       "repository": "https://github.com/HiAPIAI/hiapi-seedance-2-0-video-skill",
-      "version": "0.1.8",
+      "version": "0.1.9",
       "updatePolicy": {
-        "latestVersion": "0.1.8",
-        "minimumVersion": "0.1.8",
+        "latestVersion": "0.1.9",
+        "minimumVersion": "0.1.9",
         "updateCommand": "npx -y github:HiAPIAI/hiapi-seedance-2-0-video-skill -y",
-        "notice": "HiAPI Seedance 2.0 Video skill 0.1.8 is available. It completes the canonical seedance-2.0 runtime migration, aligns runtime/package versions, extends polling, and fixes data URI and mixed-output handling.",
-        "requiredNotice": "Version 0.1.7 documented the canonical model but shipped an older runtime model and version, which can cause rejected requests or a repeated required-update loop. Update to 0.1.8 before creating more Seedance tasks."
+        "notice": "HiAPI Seedance 2.0 Video skill 0.1.9 stops locally on --seed / --nsfw-checker, which the current seedance-2.0 API rejects.",
+        "requiredNotice": "HiAPI Seedance 2.0 Video skill 0.1.8 and earlier send input.seed / input.nsfw_checker when --seed / --nsfw-checker is passed; the current seedance-2.0 API rejects both. Update to 0.1.9 before creating more Seedance tasks."
       },
       "install": {
         "openclaw": "openclaw skills add https://github.com/HiAPIAI/hiapi-seedance-2-0-video-skill",
@@ -400,13 +400,13 @@
         "reviewed handoff to any video-model executor"
       ],
       "repository": "https://github.com/HiAPIAI/realistic-video-prompting",
-      "version": "1.2.0",
+      "version": "1.2.1",
       "updatePolicy": {
-        "latestVersion": "1.2.0",
-        "minimumVersion": "1.2.0",
+        "latestVersion": "1.2.1",
+        "minimumVersion": "1.2.1",
         "updateCommand": "npx -y github:HiAPIAI/realistic-video-prompting -y",
-        "notice": "Realistic Video Prompting 1.2.0 adds narrow realism routing, automatic preflight, prompt-only safety, explicit executor selection, and model-agnostic handoff packages.",
-        "requiredNotice": "Versions below 1.2.0 do not provide the current narrow routing, automatic preflight, or explicit model handoff contract. Update before enabling automatic render workflows."
+        "notice": "Realistic Video Prompting 1.2.1 no longer forwards --seed to seedance-2.0, which the current API rejects. 1.2.0 added narrow realism routing, automatic preflight, prompt-only safety, explicit executor selection, and model-agnostic handoff packages.",
+        "requiredNotice": "Versions below 1.2.1 forward --seed to seedance-2.0, which the current API rejects, and versions below 1.2.0 lack the current routing, preflight and handoff contract. Update before enabling automatic render workflows."
       },
       "install": {
         "openclaw": "openclaw skills add https://github.com/HiAPIAI/realistic-video-prompting",
@@ -435,13 +435,13 @@
         "quick video prototypes"
       ],
       "repository": "https://github.com/HiAPIAI/hiapi-happyhorse-1-0-video-skill",
-      "version": "0.1.3",
+      "version": "0.1.4",
       "updatePolicy": {
-        "latestVersion": "0.1.3",
-        "minimumVersion": "0.1.3",
+        "latestVersion": "0.1.4",
+        "minimumVersion": "0.1.4",
         "updateCommand": "npx -y github:HiAPIAI/hiapi-happyhorse-1-0-video-skill -y",
-        "notice": "A newer HiAPI HappyHorse 1.0 Video skill is available.",
-        "requiredNotice": "This HiAPI HappyHorse 1.0 Video skill version is missing current duration/seed validation or may hide the real task failure reason. Update before creating more HappyHorse tasks."
+        "notice": "HiAPI HappyHorse 1.0 Video skill 0.1.4 sends the current model id happyhorse-1.0.",
+        "requiredNotice": "HiAPI HappyHorse 1.0 Video skill 0.1.3 and earlier send the retired model id happyhorse-1-0, which the API no longer accepts, so every task fails. Update to 0.1.4 before creating more HappyHorse tasks."
       },
       "install": {
         "openclaw": "openclaw skills add https://github.com/HiAPIAI/hiapi-happyhorse-1-0-video-skill",
@@ -508,7 +508,7 @@
         "model-adapted image-to-video prompts"
       ],
       "repository": "https://github.com/HiAPIAI/hiapi-image-to-video-camera-motion-skill",
-      "version": null,
+      "version": "1.0.0",
       "updatePolicy": null,
       "install": {
         "openclaw": "openclaw skills add https://github.com/HiAPIAI/hiapi-image-to-video-camera-motion-skill",
@@ -539,7 +539,7 @@
         "source-grounded product claims and media QC"
       ],
       "repository": "https://github.com/HiAPIAI/awesome-ai-video-workflows",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "updatePolicy": null,
       "install": {
         "openclaw": "openclaw skills add https://github.com/HiAPIAI/awesome-ai-video-workflows",
@@ -570,8 +570,14 @@
         "appearance-first 3D-style video"
       ],
       "repository": "https://github.com/HiAPIAI/hiapi-2d-to-3d-video-skill",
-      "version": "0.8.0",
-      "updatePolicy": null,
+      "version": "0.8.1",
+      "updatePolicy": {
+        "latestVersion": "0.8.1",
+        "minimumVersion": "0.8.1",
+        "updateCommand": "npx -y github:HiAPIAI/hiapi-2d-to-3d-video-skill -y",
+        "notice": "HiAPI Animation Forge 0.8.1 sends the current Kling field audio (not sound), sends 4K as 4k, and no longer sends seed / nsfw_checker to seedance-2.0.",
+        "requiredNotice": "HiAPI Animation Forge 0.8.0 sends sound to kling-3.0-omni/image-to-video, which the API now rejects, so every Kling submission fails. Update to 0.8.1 before creating more tasks."
+      },
       "install": {
         "openclaw": "openclaw skills add https://github.com/HiAPIAI/hiapi-2d-to-3d-video-skill",
         "codex": "npx -y github:HiAPIAI/hiapi-2d-to-3d-video-skill --codex",
@@ -601,7 +607,7 @@
         "animated ads and openings"
       ],
       "repository": "https://github.com/HiAPIAI/hiapi-hand-painted-animation-skill",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "updatePolicy": null,
       "install": {
         "openclaw": "openclaw skills add https://github.com/HiAPIAI/hiapi-hand-painted-animation-skill",
@@ -632,7 +638,7 @@
         "game trailers and music"
       ],
       "repository": "https://github.com/HiAPIAI/hiapi-game-asset-studio-skill",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "updatePolicy": null,
       "install": {
         "openclaw": "openclaw skills add https://github.com/HiAPIAI/hiapi-game-asset-studio-skill",
@@ -663,7 +669,7 @@
         "brand guidelines"
       ],
       "repository": "https://github.com/HiAPIAI/hiapi-brand-kit-skill",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "updatePolicy": null,
       "install": {
         "openclaw": "openclaw skills add https://github.com/HiAPIAI/hiapi-brand-kit-skill",
@@ -710,129 +716,6 @@
       "modelPage": {
         "en": "https://github.com/HiAPIAI/hiapi-image-to-prompt-skill",
         "zh": "https://github.com/HiAPIAI/hiapi-image-to-prompt-skill"
-      }
-    },
-    {
-      "id": "hiapi-seedance-prompt-director",
-      "name": "HiAPI Seedance Prompt Director",
-      "model": null,
-      "type": "prompt",
-      "capabilities": [
-        "asset-reference-mapping",
-        "second-by-second-storyboard",
-        "paste-ready-prompt",
-        "feasibility-check"
-      ],
-      "bestFor": [
-        "Jimeng Seedance 2.0 video planning",
-        "@Image / @Video / @Audio reference role assignment",
-        "dialogue and sound timing",
-        "video extension and targeted edits"
-      ],
-      "repository": "https://github.com/HiAPIAI/hiapi-seedance-prompt-director-skill",
-      "version": null,
-      "updatePolicy": null,
-      "install": {
-        "openclaw": "openclaw skills add https://github.com/HiAPIAI/hiapi-seedance-prompt-director-skill",
-        "codex": "mkdir -p \"${CODEX_HOME:-$HOME/.codex}/skills\" && rm -rf \"${CODEX_HOME:-$HOME/.codex}/skills/hiapi-seedance-prompt-director\" && git clone https://github.com/HiAPIAI/hiapi-seedance-prompt-director-skill.git \"${CODEX_HOME:-$HOME/.codex}/skills/hiapi-seedance-prompt-director\"",
-        "claudeCode": "mkdir -p \"$HOME/.claude/skills\" && rm -rf \"$HOME/.claude/skills/hiapi-seedance-prompt-director\" && git clone https://github.com/HiAPIAI/hiapi-seedance-prompt-director-skill.git \"$HOME/.claude/skills/hiapi-seedance-prompt-director\"",
-        "manualDirectory": "hiapi-seedance-prompt-director"
-      },
-      "modelPage": {
-        "en": "https://github.com/HiAPIAI/hiapi-seedance-prompt-director-skill",
-        "zh": "https://github.com/HiAPIAI/hiapi-seedance-prompt-director-skill"
-      }
-    },
-    {
-      "id": "hiapi-seedance-2-0-ugc-ad-video-skill",
-      "name": "HiAPI Seedance 2.0 UGC Ad Video",
-      "model": "seedance-2.0",
-      "type": "video",
-      "capabilities": [
-        "ugc-ad-planning",
-        "product-claim-ledger",
-        "talent-consent-checks",
-        "native-dialogue-validation",
-        "9-16-video-generation",
-        "media-qc"
-      ],
-      "bestFor": [
-        "TikTok and Instagram Reels product ads",
-        "unboxing, first-use, and direct-to-camera demos",
-        "paid-social variant batches"
-      ],
-      "repository": "https://github.com/HiAPIAI/hiapi-seedance-2-0-ugc-ad-video-skill",
-      "version": "0.1.3",
-      "updatePolicy": null,
-      "install": {
-        "openclaw": "openclaw skills add https://github.com/HiAPIAI/hiapi-seedance-2-0-ugc-ad-video-skill",
-        "codex": "npx -y github:HiAPIAI/hiapi-seedance-2-0-ugc-ad-video-skill -y --codex",
-        "claudeCode": "npx -y github:HiAPIAI/hiapi-seedance-2-0-ugc-ad-video-skill -y --claude",
-        "manualDirectory": "hiapi-seedance-2-0-ugc-ad-video-skill"
-      },
-      "modelPage": {
-        "en": "https://hiapi.ai/en/models/seedance-2.0",
-        "zh": "https://hiapi.ai/zh/models/seedance-2.0"
-      }
-    },
-    {
-      "id": "hiapi-icon-skills",
-      "name": "HIAPI Icon Skills",
-      "model": null,
-      "type": "workflow",
-      "capabilities": [
-        "icon-set-generation",
-        "single-icon-revision",
-        "individual-png-export",
-        "transparent-background-preparation"
-      ],
-      "bestFor": [
-        "app and website feature icons",
-        "cohesive 2x2 or multi-icon sheets",
-        "reference-image direction with consistent style"
-      ],
-      "repository": "https://github.com/HiAPIAI/hiapi-icon-skills",
-      "version": "0.2.0",
-      "updatePolicy": null,
-      "install": {
-        "openclaw": "openclaw skills add https://github.com/HiAPIAI/hiapi-icon-skills",
-        "codex": "npx -y github:HiAPIAI/hiapi-icon-skills -y --codex",
-        "claudeCode": "npx -y github:HiAPIAI/hiapi-icon-skills -y --claude",
-        "manualDirectory": "hiapi-icon-skills"
-      },
-      "modelPage": {
-        "en": "https://github.com/HiAPIAI/hiapi-icon-skills",
-        "zh": "https://github.com/HiAPIAI/hiapi-icon-skills"
-      }
-    },
-    {
-      "id": "emotion-closeup-prompt",
-      "name": "Emotion Close-up Prompt",
-      "model": null,
-      "type": "prompt",
-      "capabilities": [
-        "six-stage-emotional-arc",
-        "muscle-level-performance-description",
-        "tear-and-breath-physics",
-        "prompt-template"
-      ],
-      "bestFor": [
-        "crying and breakdown close-ups",
-        "suppressed laughter, held-back anger, tears of joy",
-        "emotional close-up prompts for Sora, Veo, Kling, Jimeng, Hailuo"
-      ],
-      "repository": "https://github.com/HiAPIAI/hiapi-emotion-closeup",
-      "version": null,
-      "updatePolicy": null,
-      "install": {
-        "openclaw": "openclaw skills add https://github.com/HiAPIAI/hiapi-emotion-closeup",
-        "codex": "mkdir -p \"${CODEX_HOME:-$HOME/.codex}/skills\" && rm -rf \"${CODEX_HOME:-$HOME/.codex}/skills/emotion-closeup-prompt\" && git clone https://github.com/HiAPIAI/hiapi-emotion-closeup.git \"${CODEX_HOME:-$HOME/.codex}/skills/emotion-closeup-prompt\"",
-        "claudeCode": "mkdir -p \"$HOME/.claude/skills\" && rm -rf \"$HOME/.claude/skills/emotion-closeup-prompt\" && git clone https://github.com/HiAPIAI/hiapi-emotion-closeup.git \"$HOME/.claude/skills/emotion-closeup-prompt\"",
-        "manualDirectory": "emotion-closeup-prompt"
-      },
-      "modelPage": {
-        "en": "https://github.com/HiAPIAI/hiapi-emotion-closeup",
-        "zh": "https://github.com/HiAPIAI/hiapi-emotion-closeup"
       }
     }
   ]

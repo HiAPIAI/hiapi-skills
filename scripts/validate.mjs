@@ -120,11 +120,23 @@ async function main() {
     throw new Error("hiapi-seedance-2-0-video.model must use the canonical API id seedance-2.0");
   }
   if (
-    seedanceSkill?.version !== "0.1.8"
-    || seedanceSkill?.updatePolicy?.latestVersion !== "0.1.8"
-    || seedanceSkill?.updatePolicy?.minimumVersion !== "0.1.8"
+    seedanceSkill?.version !== "0.1.9"
+    || seedanceSkill?.updatePolicy?.latestVersion !== "0.1.9"
+    || seedanceSkill?.updatePolicy?.minimumVersion !== "0.1.9"
   ) {
-    throw new Error("hiapi-seedance-2-0-video version policy must require 0.1.8");
+    throw new Error("hiapi-seedance-2-0-video version policy must require 0.1.9 (0.1.8 sends seed / nsfw_checker, which seedance-2.0 rejects)");
+  }
+
+  const happyhorseSkill = index.skills.find((skill) => skill.id === "hiapi-happyhorse-1-0-video");
+  if (happyhorseSkill?.model !== "happyhorse-1.0") {
+    throw new Error("hiapi-happyhorse-1-0-video.model must use the current API id happyhorse-1.0");
+  }
+  if (
+    happyhorseSkill?.version !== "0.1.4"
+    || happyhorseSkill?.updatePolicy?.latestVersion !== "0.1.4"
+    || happyhorseSkill?.updatePolicy?.minimumVersion !== "0.1.4"
+  ) {
+    throw new Error("hiapi-happyhorse-1-0-video version policy must require 0.1.4 (0.1.3 sends the retired id happyhorse-1-0)");
   }
 
   const seedance25Skill = index.skills.find((skill) => skill.id === "hiapi-seedance-2-5-video");
@@ -160,8 +172,8 @@ async function main() {
   }
 
   const image26 = index.skills.find((skill) => skill.id === "hiapi-gpt-image-2-6");
-  if (image26.model !== "gpt-image-2.6-flare/text-to-image" || image26.version !== "1.0.2") {
-    throw new Error("hiapi-gpt-image-2-6 must default to flare/text-to-image and version 1.0.2");
+  if (image26.model !== "gpt-image-2.6-flare/text-to-image" || image26.version !== "1.0.3") {
+    throw new Error("hiapi-gpt-image-2-6 must default to flare/text-to-image and version 1.0.3");
   }
   if (image26.status !== "release" || image26.publicInstall !== "available") {
     throw new Error("hiapi-gpt-image-2-6 must be released with public install available");
@@ -180,8 +192,8 @@ async function main() {
   if (image26.skillsCli?.afterPublication !== "npx skills add HiAPIAI/hiapi-gpt-image-2-6-skill --skill hiapi-gpt-image-2-6") {
     throw new Error("hiapi-gpt-image-2-6.skillsCli.afterPublication must use the official Skills CLI command");
   }
-  if (image26.updatePolicy?.latestVersion !== image26.version || image26.updatePolicy?.minimumVersion !== "1.0.0") {
-    throw new Error("hiapi-gpt-image-2-6.updatePolicy must publish the current version with a minimum of 1.0.0");
+  if (image26.updatePolicy?.latestVersion !== image26.version || image26.updatePolicy?.minimumVersion !== "1.0.3") {
+    throw new Error("hiapi-gpt-image-2-6.updatePolicy must publish the current version with a minimum of 1.0.3");
   }
   for (const capability of ["text-to-image", "image-to-image", "svg", "gif", "mask-editing", "signed-auto-update"]) {
     if (!image26.capabilities?.includes(capability)) {
@@ -192,11 +204,11 @@ async function main() {
     throw new Error("hiapi-gpt-image-2-6.autoUpdate must document default-on same-major updates");
   }
   if (
-    seedance25Skill?.version !== "1.2.1"
-    || seedance25Skill?.updatePolicy?.latestVersion !== "1.2.1"
+    seedance25Skill?.version !== "1.2.2"
+    || seedance25Skill?.updatePolicy?.latestVersion !== "1.2.2"
     || seedance25Skill?.updatePolicy?.minimumVersion !== "1.2.0"
   ) {
-    throw new Error("hiapi-seedance-2-5-video version policy must publish 1.2.1 with a minimum of 1.2.0 for automatic reference duration and correct billing estimates");
+    throw new Error("hiapi-seedance-2-5-video version policy must publish 1.2.2 with a minimum of 1.2.0 for automatic reference duration and correct billing estimates");
   }
   for (const capability of ["text-to-video", "image-to-video", "reference-to-video", "task-recovery", "automatic-reference-duration"]) {
     if (!seedance25Skill?.capabilities?.includes(capability)) {

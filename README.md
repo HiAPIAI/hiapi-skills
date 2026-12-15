@@ -55,7 +55,7 @@ These entry points solve different jobs:
 | Seedream 5.0 Pro | In-image text & signage, brush calligraphy posters, photoreal portraits, reference-based edits & composites | `seedream-5.0-pro` | [hiapi-seedream-5-0-pro-skill](https://github.com/HiAPIAI/hiapi-seedream-5-0-pro-skill) |
 | Seedance 2.5 Video | Up to 30s text/image/reference video, mode-specific 480p/720p/1080p, native audio, paid-task recovery, QC | `seedance-2.5/*` | [hiapi-seedance-2-5-video-skill](https://github.com/HiAPIAI/hiapi-seedance-2-5-video-skill) |
 | Seedance 2.0 Video | Text-to-video, image-to-video, cinematic clips, product videos, storyboards | `seedance-2.0` | [hiapi-seedance-2-0-video-skill](https://github.com/HiAPIAI/hiapi-seedance-2-0-video-skill) |
-| HappyHorse 1.0 Video | Lightweight text-to-video drafts, short social clips, ad concepts | `happyhorse-1-0` | [hiapi-happyhorse-1-0-video-skill](https://github.com/HiAPIAI/hiapi-happyhorse-1-0-video-skill) |
+| HappyHorse 1.0 Video | Lightweight text-to-video drafts, short social clips, ad concepts | `happyhorse-1.0` | [hiapi-happyhorse-1-0-video-skill](https://github.com/HiAPIAI/hiapi-happyhorse-1-0-video-skill) |
 | Video Prompt Generator | Direct briefs, links, and topics into scene-by-scene Seedance/HappyHorse prompts before generating | — (prompt-only) | [hiapi-video-prompt-generator-skill](https://github.com/HiAPIAI/hiapi-video-prompt-generator-skill) |
 | Realistic Video Prompting | Phone, DV, VHS, Super 8, GoPro, CCTV, documentary, anti-AI preflight, and model-agnostic handoff | — (prompt layer for any video model) | [realistic-video-prompting](https://github.com/HiAPIAI/realistic-video-prompting) |
 | Image-to-Video Director | Feasibility-aware camera motion, model-ready I2V prompts, and motion QC from one approved still | — (model-agnostic workflow) | [hiapi-image-to-video-camera-motion-skill](https://github.com/HiAPIAI/hiapi-image-to-video-camera-motion-skill) |
@@ -65,10 +65,6 @@ These entry points solve different jobs:
 | HiAPI Brand Kit | One business idea → editable SVG logo system, colours, type, voice, photorealistic mockups with the exact logo, and a brand book | — (production workflow) | [hiapi-brand-kit-skill](https://github.com/HiAPIAI/hiapi-brand-kit-skill) |
 | HiAPI Game Asset Studio | One game idea → consistent sprites, tilesets, UI icons, backgrounds, music, voice lines and a trailer, plus a playable prototype | — (production workflow) | [hiapi-game-asset-studio-skill](https://github.com/HiAPIAI/hiapi-game-asset-studio-skill) |
 | Image to Prompt | Rebuild a regeneration prompt from one reference image for GPT Image, Midjourney, FLUX, or Stable Diffusion, in English or Chinese | — (Agent vision by default; optional script uses `deepseek-v4.1-flash`) | [hiapi-image-to-prompt-skill](https://github.com/HiAPIAI/hiapi-image-to-prompt-skill) |
-| Seedance Prompt Director | Second-by-second storyboards, @reference role mapping, and feasibility checks for Jimeng Seedance 2.0 prompts | — (prompt-only) | [hiapi-seedance-prompt-director-skill](https://github.com/HiAPIAI/hiapi-seedance-prompt-director-skill) |
-| Seedance 2.0 UGC Ad Video | Creator-style TikTok/Reels product ads with claim ledger, consent checks, native dialogue, and media QC (also an adapter in Product Video Skills) | `seedance-2.0` | [hiapi-seedance-2-0-ugc-ad-video-skill](https://github.com/HiAPIAI/hiapi-seedance-2-0-ugc-ad-video-skill) |
-| HIAPI Icon Skills | Cohesive product icon sets, single-icon revisions, individual PNG export, transparent-background preparation | — (production workflow) | [hiapi-icon-skills](https://github.com/HiAPIAI/hiapi-icon-skills) |
-| Emotion Close-up Prompt | Six-stage emotional-arc prompts for crying, suppressed or breakdown close-ups on Sora, Veo, Kling, Jimeng, Hailuo | — (prompt-only) | [hiapi-emotion-closeup](https://github.com/HiAPIAI/hiapi-emotion-closeup) |
 
 ### Product Video Adapter Collection
 
@@ -96,11 +92,9 @@ These entry points solve different jobs:
 | Make a hand-painted animated short, explainer or song video | [HiAPI Hand-Painted Animation](https://github.com/HiAPIAI/hiapi-hand-painted-animation-skill) |
 | Design a brand identity with a logo, mockups and a brand book | [HiAPI Brand Kit](https://github.com/HiAPIAI/hiapi-brand-kit-skill) |
 | Make a consistent game asset pack and a playable prototype | [HiAPI Game Asset Studio](https://github.com/HiAPIAI/hiapi-game-asset-studio-skill) |
+| Plan a storyboard or an emotional close-up | [Video prompt skills](https://github.com/HiAPIAI/hiapi-video-prompt-generator-skill/tree/main/skills) |
+| Make a creator-style UGC product ad | [Product video ugc-ad adapter](https://github.com/HiAPIAI/hiapi-product-video-skills/tree/main/skills/ugc-ad) |
 | Rebuild a prompt from one reference image | [Image to Prompt](https://github.com/HiAPIAI/hiapi-image-to-prompt-skill) |
-| Plan a Jimeng Seedance 2.0 storyboard and reference mapping | [Seedance Prompt Director](https://github.com/HiAPIAI/hiapi-seedance-prompt-director-skill) |
-| Make a creator-style UGC product ad with Seedance 2.0 | [Seedance 2.0 UGC Ad Video](https://github.com/HiAPIAI/hiapi-seedance-2-0-ugc-ad-video-skill) |
-| Generate a cohesive product icon set | [HIAPI Icon Skills](https://github.com/HiAPIAI/hiapi-icon-skills) |
-| Write an emotional close-up performance prompt | [Emotion Close-up Prompt](https://github.com/HiAPIAI/hiapi-emotion-closeup) |
 | Install one product-video adapter for UGC, fashion, food, or spokesperson work | [Product Video Skills](docs/product-video-skills.md) |
 | Install the realistic prompt and Seedance skills together | [Direct install and archived bundle migration](./docs/realistic-video-workflow.md) (old bundle: [hiapi-realistic-video-workflow](https://github.com/HiAPIAI/hiapi-realistic-video-workflow)) |
 | Let an agent access more HiAPI models from chat | [HiAPI Remote MCP Guide](https://www.hiapi.ai/docs/for-ai/?utm_source=github&utm_medium=readme&utm_campaign=hiapi-skills) |
@@ -122,7 +116,7 @@ Both routes use the same HiAPI account and the same `HIAPI_API_KEY`. Pick by how
 | Install path | `git clone` or `openclaw skills add` into the agent's skills directory | Add one JSON block to the agent's MCP config — no clone required |
 | Network | Direct HTTPS to `api.hiapi.sh` from the user's machine | Agent → `mcp.hiapi.ai` (hosted MCP) → `api.hiapi.sh` |
 | Best for | Stable, focused, single-model workflows — image-only or video-only | Chat agents that need to discover and call multiple HiAPI tools in one session |
-| Model surface | One model family per generation skill (`gpt-image-2`, `seedance-2.5/*`, `seedance-2.0`, `happyhorse-1-0`), plus prompt-only skills | All MCP-exposed tools: `generate_image`, `generate_video`, `list_models`, … |
+| Model surface | One model family per generation skill (`gpt-image-2`, `seedance-2.5/*`, `seedance-2.0`, `happyhorse-1.0`), plus prompt-only skills | All MCP-exposed tools: `generate_image`, `generate_video`, `list_models`, … |
 | Updates | You pull from the repo when there's a new version | Hosted — capabilities update server-side |
 | Required client support | Any agent that can read a local skills folder | Client must support remote MCP URLs and custom headers (`Authorization: Bearer …`) |
 | Image upload | Local file paths supported by the skill scripts | Upload via URL — local-file upload is being expanded |
@@ -190,18 +184,6 @@ npx -y github:HiAPIAI/hiapi-game-asset-studio-skill -y
 
 # Image to Prompt
 npx --yes --package=github:HiAPIAI/hiapi-image-to-prompt-skill hiapi-image-to-prompt-install --codex
-
-# Seedance Prompt Director (prompt-only)
-npx skills add HiAPIAI/hiapi-seedance-prompt-director-skill
-
-# Seedance 2.0 UGC Ad Video
-npx -y github:HiAPIAI/hiapi-seedance-2-0-ugc-ad-video-skill -y
-
-# HIAPI Icon Skills
-npx -y github:HiAPIAI/hiapi-icon-skills -y --codex
-
-# Emotion Close-up Prompt (manual copy, see the repository README)
-git clone https://github.com/HiAPIAI/hiapi-emotion-closeup.git ~/.codex/skills/emotion-closeup-prompt
 
 # Image-to-Video Director (portable clone install)
 git clone https://github.com/HiAPIAI/hiapi-image-to-video-camera-motion-skill.git "${CODEX_HOME:-$HOME/.codex}/skills/image-to-video-director"
@@ -397,10 +379,6 @@ This repository includes [skills.json](skills.json), a machine-readable index of
 - [HiAPI Brand Kit](https://github.com/HiAPIAI/hiapi-brand-kit-skill)
 - [HiAPI Game Asset Studio](https://github.com/HiAPIAI/hiapi-game-asset-studio-skill)
 - [HiAPI Image to Prompt](https://github.com/HiAPIAI/hiapi-image-to-prompt-skill)
-- [HiAPI Seedance Prompt Director](https://github.com/HiAPIAI/hiapi-seedance-prompt-director-skill)
-- [HiAPI Seedance 2.0 UGC Ad Video](https://github.com/HiAPIAI/hiapi-seedance-2-0-ugc-ad-video-skill)
-- [HIAPI Icon Skills](https://github.com/HiAPIAI/hiapi-icon-skills)
-- [HiAPI Emotion Close-up Prompt](https://github.com/HiAPIAI/hiapi-emotion-closeup)
 - [HiAPI Product Video Skills](https://github.com/HiAPIAI/hiapi-product-video-skills)
 - [Awesome GPT Image 2 Prompts](https://github.com/HiAPIAI/awesome-gpt-image-2-prompts)
 - [Awesome AI Video Prompts](https://github.com/HiAPIAI/awesome-ai-video-prompts)

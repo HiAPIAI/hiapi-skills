@@ -6,7 +6,7 @@ API model: `seedance-2.0`
 
 Skill directory: `hiapi-seedance-2-0-video`
 
-Current release: `0.1.8`. Version `0.1.7` documented the canonical API model but still shipped an older runtime model and version; update before creating new tasks.
+Current release: `0.1.9`. Version `0.1.8` and earlier send `seed` / `nsfw_checker` when `--seed` / `--nsfw-checker` is passed, which the current `seedance-2.0` API rejects; update before creating new tasks.
 
 Use this skill when the user wants text-to-video generation or image-to-video animation through HiAPI.
 
