@@ -95,7 +95,7 @@
     {
       "id": "hiapi-gpt-image-2",
       "name": "HiAPI GPT Image 2",
-      "model": "gpt-image-2",
+      "model": "gpt-image-2/text-to-image",
       "type": "image",
       "capabilities": [
         "text-to-image",
@@ -124,8 +124,8 @@
         "manualDirectory": "hiapi-gpt-image-2"
       },
       "modelPage": {
-        "en": "https://www.hiapi.ai/en/models/gpt-image-2",
-        "zh": "https://www.hiapi.ai/zh/models/gpt-image-2"
+        "en": "https://hiapi.ai/en/models/gpt-image-2-text-to-image",
+        "zh": "https://hiapi.ai/zh/models/gpt-image-2-text-to-image"
       }
     },
     {
@@ -182,8 +182,8 @@
         "afterPublication": "npx skills add HiAPIAI/hiapi-gpt-image-2-5-skill --skill hiapi-gpt-image-2-5"
       },
       "modelPage": {
-        "en": "https://www.hiapi.ai/en/models/gpt-image-2.5-flare",
-        "zh": "https://www.hiapi.ai/zh/models/gpt-image-2.5-flare"
+        "en": "https://hiapi.ai/en/models/gpt-image-2.5-flare",
+        "zh": "https://hiapi.ai/zh/models/gpt-image-2.5-flare"
       },
       "modelPages": {
         "sunburst": {
@@ -272,7 +272,7 @@
     {
       "id": "hiapi-seedream-5-0-pro",
       "name": "HiAPI Seedream 5.0 Pro",
-      "model": "seedream-5.0-pro",
+      "model": "seedream-5.0-pro/text-to-image",
       "type": "image",
       "capabilities": [
         "text-to-image",
@@ -301,8 +301,8 @@
         "manualDirectory": "hiapi-seedream-5-0-pro"
       },
       "modelPage": {
-        "en": "https://www.hiapi.ai/en/models/seedream-5.0-pro-text-to-image",
-        "zh": "https://www.hiapi.ai/zh/models/seedream-5.0-pro-text-to-image"
+        "en": "https://hiapi.ai/en/models/seedream-5.0.seedream-5.0-pro-text-to-image",
+        "zh": "https://hiapi.ai/zh/models/seedream-5.0.seedream-5.0-pro-text-to-image"
       }
     },
     {
@@ -342,8 +342,8 @@
         "manualDirectory": "hiapi-seedance-2-5-video"
       },
       "modelPage": {
-        "en": "https://www.hiapi.ai/docs/models/video/seedance-2-5/",
-        "zh": "https://www.hiapi.ai/docs/zh/models/video/seedance-2-5/"
+        "en": "https://hiapi.ai/en/models/seedance-2.5-text-to-video",
+        "zh": "https://hiapi.ai/zh/models/seedance-2.5-text-to-video"
       }
     },
     {
@@ -378,8 +378,8 @@
         "manualDirectory": "hiapi-seedance-2-0-video"
       },
       "modelPage": {
-        "en": "https://www.hiapi.ai/en/models/seedance-2-0",
-        "zh": "https://www.hiapi.ai/zh/models/seedance-2-0"
+        "en": "https://hiapi.ai/en/models/seedance-2.0",
+        "zh": "https://hiapi.ai/zh/models/seedance-2.0"
       }
     },
     {
@@ -450,8 +450,8 @@
         "manualDirectory": "hiapi-happyhorse-1-0-video"
       },
       "modelPage": {
-        "en": "https://www.hiapi.ai/en/models/happyhorse-1.0",
-        "zh": "https://www.hiapi.ai/zh/models/happyhorse-1.0"
+        "en": "https://hiapi.ai/en/models/happyhorse-1.0",
+        "zh": "https://hiapi.ai/zh/models/happyhorse-1.0"
       }
     },
     {
@@ -680,6 +680,42 @@
       "modelPage": {
         "en": "https://github.com/HiAPIAI/hiapi-brand-kit-skill",
         "zh": "https://github.com/HiAPIAI/hiapi-brand-kit-skill"
+      }
+    },
+    {
+      "id": "hiapi-image-to-prompt",
+      "name": "HiAPI Image to Prompt",
+      "model": "deepseek-v4.1-flash",
+      "type": "prompt",
+      "capabilities": [
+        "image-to-prompt",
+        "reverse-prompt",
+        "agent-vision-no-key",
+        "bilingual-output"
+      ],
+      "bestFor": [
+        "rebuilding a regeneration prompt from one reference image",
+        "prompts for GPT Image, Midjourney, FLUX, or Stable Diffusion",
+        "English or Chinese prompt output"
+      ],
+      "repository": "https://github.com/HiAPIAI/hiapi-image-to-prompt-skill",
+      "version": "0.1.1",
+      "updatePolicy": {
+        "latestVersion": "0.1.1",
+        "minimumVersion": "0.1.0",
+        "updateCommand": "npx --yes --package=github:HiAPIAI/hiapi-image-to-prompt-skill hiapi-image-to-prompt-install --target=\"${AGENT_SKILLS_DIR:-$HOME/.codex/skills}\" --force",
+        "notice": "Image to Prompt skill 0.1.1 fixes price estimates and contract checks: public endpoints moved to api.hiapi.ai.",
+        "requiredNotice": "This HiAPI Image to Prompt skill version is outdated. Update before making live HiAPI calls; the Agent-vision path and --dry-run keep working."
+      },
+      "install": {
+        "openclaw": "openclaw skills add https://github.com/HiAPIAI/hiapi-image-to-prompt-skill",
+        "codex": "npx --yes --package=github:HiAPIAI/hiapi-image-to-prompt-skill hiapi-image-to-prompt-install --codex",
+        "claudeCode": "npx --yes --package=github:HiAPIAI/hiapi-image-to-prompt-skill hiapi-image-to-prompt-install --claude",
+        "manualDirectory": "hiapi-image-to-prompt"
+      },
+      "modelPage": {
+        "en": "https://github.com/HiAPIAI/hiapi-image-to-prompt-skill",
+        "zh": "https://github.com/HiAPIAI/hiapi-image-to-prompt-skill"
       }
     }
   ]

@@ -64,6 +64,7 @@ These entry points solve different jobs:
 | HiAPI Hand-Painted Animation | Hand-painted animated shorts, explainers and lyric videos in one watercolour-and-ink look, with optional lyrics and song | — (production workflow) | [hiapi-hand-painted-animation-skill](https://github.com/HiAPIAI/hiapi-hand-painted-animation-skill) |
 | HiAPI Brand Kit | One business idea → editable SVG logo system, colours, type, voice, photorealistic mockups with the exact logo, and a brand book | — (production workflow) | [hiapi-brand-kit-skill](https://github.com/HiAPIAI/hiapi-brand-kit-skill) |
 | HiAPI Game Asset Studio | One game idea → consistent sprites, tilesets, UI icons, backgrounds, music, voice lines and a trailer, plus a playable prototype | — (production workflow) | [hiapi-game-asset-studio-skill](https://github.com/HiAPIAI/hiapi-game-asset-studio-skill) |
+| Image to Prompt | Rebuild a regeneration prompt from one reference image for GPT Image, Midjourney, FLUX, or Stable Diffusion, in English or Chinese | — (Agent vision by default; optional script uses `deepseek-v4.1-flash`) | [hiapi-image-to-prompt-skill](https://github.com/HiAPIAI/hiapi-image-to-prompt-skill) |
 
 ### Product Video Adapter Collection
 
@@ -91,6 +92,9 @@ These entry points solve different jobs:
 | Make a hand-painted animated short, explainer or song video | [HiAPI Hand-Painted Animation](https://github.com/HiAPIAI/hiapi-hand-painted-animation-skill) |
 | Design a brand identity with a logo, mockups and a brand book | [HiAPI Brand Kit](https://github.com/HiAPIAI/hiapi-brand-kit-skill) |
 | Make a consistent game asset pack and a playable prototype | [HiAPI Game Asset Studio](https://github.com/HiAPIAI/hiapi-game-asset-studio-skill) |
+| Plan a storyboard or an emotional close-up | [Video prompt skills](https://github.com/HiAPIAI/hiapi-video-prompt-generator-skill/tree/main/skills) |
+| Make a creator-style UGC product ad | [Product video ugc-ad adapter](https://github.com/HiAPIAI/hiapi-product-video-skills/tree/main/skills/ugc-ad) |
+| Rebuild a prompt from one reference image | [Image to Prompt](https://github.com/HiAPIAI/hiapi-image-to-prompt-skill) |
 | Install one product-video adapter for UGC, fashion, food, or spokesperson work | [Product Video Skills](docs/product-video-skills.md) |
 | Install the realistic prompt and Seedance skills together | [Direct install and archived bundle migration](./docs/realistic-video-workflow.md) (old bundle: [hiapi-realistic-video-workflow](https://github.com/HiAPIAI/hiapi-realistic-video-workflow)) |
 | Let an agent access more HiAPI models from chat | [HiAPI Remote MCP Guide](https://www.hiapi.ai/docs/for-ai/?utm_source=github&utm_medium=readme&utm_campaign=hiapi-skills) |
@@ -98,7 +102,7 @@ These entry points solve different jobs:
 
 Skills are best when you want a stable, focused workflow. Remote MCP is better when you want a chat agent to discover and call multiple HiAPI tools. The MCP endpoint is `https://mcp.hiapi.ai/mcp`.
 
-For application code, use the direct `/v1/tasks` API: submit with `POST https://api.hiapi.ai/v1/tasks`, poll `GET https://api.hiapi.ai/v1/tasks/{taskId}`, or register `callback.url` to receive terminal-state webhooks signed by `X-HiAPI-Timestamp` and `X-HiAPI-Signature`.
+For application code, use the direct `/v1/tasks` API: submit with `POST https://api.hiapi.sh/v1/tasks`, poll `GET https://api.hiapi.sh/v1/tasks/{taskId}`, or register `callback.url` to receive terminal-state webhooks signed by `X-HiAPI-Timestamp` and `X-HiAPI-Signature`.
 
 ---
 
@@ -110,7 +114,7 @@ Both routes use the same HiAPI account and the same `HIAPI_API_KEY`. Pick by how
 | --- | --- | --- |
 | What it is | A local skill folder loaded by your agent (Codex, Claude Code, OpenClaw, …) | A hosted MCP endpoint at `https://mcp.hiapi.ai/mcp` |
 | Install path | `git clone` or `openclaw skills add` into the agent's skills directory | Add one JSON block to the agent's MCP config — no clone required |
-| Network | Direct HTTPS to `api.hiapi.ai` from the user's machine | Agent → `mcp.hiapi.ai` (hosted MCP) → `api.hiapi.ai` |
+| Network | Direct HTTPS to `api.hiapi.sh` from the user's machine | Agent → `mcp.hiapi.ai` (hosted MCP) → `api.hiapi.sh` |
 | Best for | Stable, focused, single-model workflows — image-only or video-only | Chat agents that need to discover and call multiple HiAPI tools in one session |
 | Model surface | One model family per generation skill (`gpt-image-2`, `seedance-2.5/*`, `seedance-2.0`, `happyhorse-1.0`), plus prompt-only skills | All MCP-exposed tools: `generate_image`, `generate_video`, `list_models`, … |
 | Updates | You pull from the repo when there's a new version | Hosted — capabilities update server-side |
@@ -177,6 +181,9 @@ npx -y github:HiAPIAI/hiapi-brand-kit-skill -y
 
 # HiAPI Game Asset Studio
 npx -y github:HiAPIAI/hiapi-game-asset-studio-skill -y
+
+# Image to Prompt
+npx --yes --package=github:HiAPIAI/hiapi-image-to-prompt-skill hiapi-image-to-prompt-install --codex
 
 # Image-to-Video Director (portable clone install)
 git clone https://github.com/HiAPIAI/hiapi-image-to-video-camera-motion-skill.git "${CODEX_HOME:-$HOME/.codex}/skills/image-to-video-director"
@@ -300,7 +307,7 @@ git clone https://github.com/HiAPIAI/hiapi-video-prompt-generator-skill.git "$AG
 
 ```bash
 export HIAPI_API_KEY="your_hiapi_api_key_here"
-export HIAPI_BASE_URL="https://api.hiapi.ai"
+export HIAPI_BASE_URL="https://api.hiapi.sh"
 ```
 
 Each skill includes a `scripts/check-config.mjs` helper so your agent can verify the key and network path before generation.
@@ -371,6 +378,7 @@ This repository includes [skills.json](skills.json), a machine-readable index of
 - [HiAPI Hand-Painted Animation](https://github.com/HiAPIAI/hiapi-hand-painted-animation-skill)
 - [HiAPI Brand Kit](https://github.com/HiAPIAI/hiapi-brand-kit-skill)
 - [HiAPI Game Asset Studio](https://github.com/HiAPIAI/hiapi-game-asset-studio-skill)
+- [HiAPI Image to Prompt](https://github.com/HiAPIAI/hiapi-image-to-prompt-skill)
 - [HiAPI Product Video Skills](https://github.com/HiAPIAI/hiapi-product-video-skills)
 - [Awesome GPT Image 2 Prompts](https://github.com/HiAPIAI/awesome-gpt-image-2-prompts)
 - [Awesome AI Video Prompts](https://github.com/HiAPIAI/awesome-ai-video-prompts)
