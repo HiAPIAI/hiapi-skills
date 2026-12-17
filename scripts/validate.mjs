@@ -1,4 +1,23 @@
-import { readFile } from "node:fs/promises";
+import { readdir, readFile } from "node:fs/promises";
+import { join } from "node:path";
+
+const requiredBundledSkills = [
+  "hiapi-gpt-image-2-6",
+  "hiapi-seedance-2-5-video",
+  "hiapi-seedance-2-0-video",
+  "hiapi-happyhorse-1-0-video",
+  "hiapi-video-prompt-generator",
+  "hiapi-2d-to-3d-video",
+  "hiapi-hand-painted-animation",
+  "hiapi-brand-kit",
+];
+
+const secretPatterns = [
+  { label: "API key (sk-...)", regex: /\bsk-[A-Za-z0-9]{20,}\b/g },
+  { label: "GitHub token", regex: /\bgh[pousr]_[A-Za-z0-9]{20,}\b/g },
+  { label: "AWS access key", regex: /\bAKIA[0-9A-Z]{16}\b/g },
+  { label: "Private key block", regex: /-----BEGIN [A-Z ]*PRIVATE KEY-----/g },
+];
 
 const requiredFiles = [
   "README.md",
@@ -375,7 +394,131 @@ async function main() {
     }
   }
 
-  console.log(`Validated ${index.skills.length} HiAPI skills.`);
+  const bundledCount = await validateBundledSkills(ids);
+  await validatePluginManifests();
+  await scanForSecrets();
+
+  console.log(`Validated ${index.skills.length} HiAPI skills (${bundledCount} bundled in skills/).`);
+}
+
+async function validatePluginManifests() {
+  for (const marketplacePath of [
+    ".claude-plugin/marketplace.json",
+    ".cursor-plugin/marketplace.json",
+  ]) {
+    const raw = await readFile(marketplacePath, "utf8");
+    const data = JSON.parse(raw);
+    if (!data?.name || typeof data.name !== "string") {
+      throw new Error(`${marketplacePath} must define a string name`);
+    }
+    if (!data?.owner?.name || typeof data.owner.name !== "string") {
+      throw new Error(`${marketplacePath} must define owner.name`);
+    }
+    if (!Array.isArray(data.plugins) || data.plugins.length === 0) {
+      throw new Error(`${marketplacePath} must contain a non-empty plugins array`);
+    }
+    for (const plugin of data.plugins) {
+      if (!plugin?.name || !plugin?.source || !plugin?.description) {
+        throw new Error(`${marketplacePath} plugin entries must define name, source, and description`);
+      }
+    }
+  }
+
+  for (const pluginPath of [
+    ".claude-plugin/plugin.json",
+    ".cursor-plugin/plugin.json",
+  ]) {
+    const raw = await readFile(pluginPath, "utf8");
+    const data = JSON.parse(raw);
+    if (!data?.name || !data?.version || !data?.description) {
+      throw new Error(`${pluginPath} must define name, version, and description`);
+    }
+  }
+}
+
+async function validateBundledSkills(indexedIds) {
+  const entries = await readdir("skills", { withFileTypes: true });
+  const dirs = entries.filter((entry) => entry.isDirectory()).map((entry) => entry.name).sort();
+  const dirSet = new Set(dirs);
+
+  for (const required of requiredBundledSkills) {
+    if (!dirSet.has(required)) {
+      throw new Error(`Missing bundled skill directory: skills/${required}`);
+    }
+  }
+
+  for (const dir of dirs) {
+    const skillFile = join("skills", dir, "SKILL.md");
+    const content = await readFile(skillFile, "utf8");
+    if (!content.trim()) {
+      throw new Error(`${skillFile} is empty`);
+    }
+    const frontmatter = parseFrontmatter(content);
+    if (!frontmatter) {
+      throw new Error(`${skillFile} is missing YAML frontmatter`);
+    }
+    if (frontmatter.name !== dir) {
+      throw new Error(`${skillFile} frontmatter name (${frontmatter.name || "missing"}) must match directory name (${dir})`);
+    }
+    if (!frontmatter.description || !frontmatter.description.trim()) {
+      throw new Error(`${skillFile} frontmatter is missing description`);
+    }
+    if (!indexedIds.has(dir)) {
+      throw new Error(`Bundled skill ${dir} must also be registered in skills.json`);
+    }
+  }
+
+  return dirs.length;
+}
+
+function parseFrontmatter(content) {
+  const match = content.match(/^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/);
+  if (!match) return null;
+  const block = match[1];
+  const nameMatch = block.match(/^name:\s*(.+)$/m);
+  const descMatch = block.match(/^description:\s*(.+)$/m);
+  const unquote = (val) => (val ? val.trim().replace(/^["']|["']$/g, "") : "");
+  return {
+    name: unquote(nameMatch?.[1]),
+    description: unquote(descMatch?.[1]),
+  };
+}
+
+async function walkFiles(dir) {
+  const results = [];
+  const entries = await readdir(dir, { withFileTypes: true });
+  for (const entry of entries) {
+    if (entry.name === ".git" || entry.name === "node_modules") continue;
+    const full = join(dir, entry.name);
+    if (entry.isDirectory()) {
+      results.push(...(await walkFiles(full)));
+    } else {
+      results.push(full);
+    }
+  }
+  return results;
+}
+
+async function scanForSecrets() {
+  const targets = [
+    ...requiredFiles,
+    ...(await walkFiles(".claude-plugin")),
+    ...(await walkFiles(".cursor-plugin")),
+    ...(await walkFiles("skills")),
+    ...(await walkFiles("scripts")),
+    ...(await walkFiles("docs")),
+  ];
+
+  for (const file of targets) {
+    if (file === join("scripts", "validate.mjs")) continue;
+    const content = await readFile(file, "utf8");
+    for (const { label, regex } of secretPatterns) {
+      regex.lastIndex = 0;
+      if (regex.test(content)) {
+        throw new Error(`Potential credential leak (${label}) detected in ${file}`);
+      }
+    }
+  }
 }
 
 function assertUrl(value, field) {

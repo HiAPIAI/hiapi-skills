@@ -57,3 +57,13 @@ test("validator rejects an index that omits the Seedream 5 Pro skill", (t) => {
   assert.notEqual(result.status, 0);
   assert.match(result.stderr, /Missing skill id: hiapi-seedream-5-0-pro/);
 });
+
+test("validator passes on the monorepo root with bundled skills and plugin manifests", () => {
+  const result = spawnSync(process.execPath, [join(repoRoot, "scripts", "validate.mjs")], {
+    cwd: repoRoot,
+    encoding: "utf8",
+  });
+
+  assert.equal(result.status, 0, result.stderr);
+  assert.match(result.stdout, /Validated \d+ HiAPI skills \(\d+ bundled in skills\/\)\./);
+});

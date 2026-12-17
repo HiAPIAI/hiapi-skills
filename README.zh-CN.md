@@ -10,13 +10,41 @@ HiAPI 官方 AI Agent 技能目录。
 
 ---
 
-> AI Agent? 直接看 [llms-install.md](llms-install.md)。它会告诉你的 Agent 该安装哪个 skill、如何设置 `HIAPI_API_KEY`，以及 Key、余额、限流或模型请求失败时应该怎么提示用户。
+> AI Agent? 直接看 [llms-install.md](llms-install.md)。它会告诉你的 Agent 如何从本仓库一键安装聚合技能或单独安装某个 Skill、如何设置 `HIAPI_API_KEY`，以及 Key、余额、限流或模型请求失败时应该怎么提示用户。
+
+---
+
+## 一键安装（单仓集成 8 个核心 Skill）
+
+本仓库已在 [`skills/`](skills/) 内聚合 8 个核心技能（`hiapi-gpt-image-2-6`、`hiapi-seedance-2-5-video`、`hiapi-seedance-2-0-video`、`hiapi-happyhorse-1-0-video`、`hiapi-video-prompt-generator`、`hiapi-2d-to-3d-video`、`hiapi-hand-painted-animation`、`hiapi-brand-kit`），可一条命令直接安装；所有独立 `HiAPIAI/hiapi-*-skill` 仓库和 `skills.json` 保持 100% 向下兼容。
+
+### Claude Code 插件市场
+
+```text
+/plugin marketplace add HiAPIAI/hiapi-skills
+/plugin install hiapi@hiapi
+```
+
+### Skills CLI（`npx skills`）
+
+```bash
+# 从统一仓库安装核心技能
+npx skills add HiAPIAI/hiapi-skills
+
+# 或只装其中某一个核心技能
+npx skills add HiAPIAI/hiapi-skills --skill hiapi-gpt-image-2-6
+```
+
+### Cursor 与 GitHub CLI
+
+- **Cursor：** 在 **Settings > Rules > Add Rule > Remote Rule (GitHub)** 中填入 `HiAPIAI/hiapi-skills`（已提供 `.cursor-plugin/marketplace.json`）。
+- **GitHub CLI（`gh skill`）：** `gh skill install HiAPIAI/hiapi-skills`
 
 ---
 
 ## 这是什么？
 
-这是 HiAPI 官方 AI Agent 技能目录，适用于 OpenClaw、Claude Code、Codex、OpenCode、Cursor 类 Agent 工作流，以及其他可以读取本地 skill 的工具。它帮助你先选对 HiAPI 入口，再安装具体的单模型 skill。
+这是 HiAPI 官方 AI Agent 技能统一仓库与索引目录，适用于 Claude Code、Cursor、Codex、OpenClaw、OpenCode 及其他兼容 Agent Skills 标准的工具。你可以直接从 `HiAPIAI/hiapi-skills` 一键安装核心技能，也可以按下方目录单独安装某个独立技能仓库。
 
 HiAPI 是为开发者打造的 AI API 平台：一个 API，所有 AI 模型。这些 skill 把常用的图像和视频生成工作流封装好，让 AI Agent 不需要猜接口和参数，就能调用一个明确的模型完成任务。
 

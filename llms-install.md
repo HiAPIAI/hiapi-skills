@@ -2,7 +2,34 @@
 
 This file is for AI Agents. Use it when the user asks to install, choose, or use a HiAPI skill.
 
-This repository is a directory, not a skill package itself. Choose one skill repository below, then install that repository into the user's agent runtime.
+This repository is both a unified installable Agent Skills monorepo (with 8 core skills bundled under `skills/` plus `.claude-plugin/marketplace.json` and `.cursor-plugin/marketplace.json`) and the machine-readable directory (`skills.json`) for all standalone HiAPI skill repositories.
+
+## Unified Install (Recommended)
+
+Claude Code plugin marketplace:
+
+```text
+/plugin marketplace add HiAPIAI/hiapi-skills
+/plugin install hiapi@hiapi
+```
+
+Skills CLI (`npx skills`):
+
+```bash
+npx skills add HiAPIAI/hiapi-skills
+# Or pick one bundled skill:
+npx skills add HiAPIAI/hiapi-skills --skill hiapi-gpt-image-2-6
+```
+
+GitHub CLI (`gh skill`):
+
+```bash
+gh skill install HiAPIAI/hiapi-skills
+```
+
+Bundled skills in `skills/`: `hiapi-gpt-image-2-6`, `hiapi-seedance-2-5-video`, `hiapi-seedance-2-0-video`, `hiapi-happyhorse-1-0-video`, `hiapi-video-prompt-generator`, `hiapi-2d-to-3d-video`, `hiapi-hand-painted-animation`, `hiapi-brand-kit`.
+
+All standalone single-skill repositories below remain supported and 100% backward compatible.
 
 ## Start Here
 

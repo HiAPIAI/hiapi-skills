@@ -1,0 +1,25 @@
+{
+  "name": "hiapi-gpt-image-2-6-skill",
+  "version": "1.0.3",
+  "description": "HiAPI GPT Image 2.6 Agent Skill for Flare and Sunburst image generation and editing, including SVG and GIF output",
+  "homepage": "https://github.com/HiAPIAI/hiapi-gpt-image-2-6-skill#readme",
+  "repository": { "type": "git", "url": "https://github.com/HiAPIAI/hiapi-gpt-image-2-6-skill.git" },
+  "bugs": { "url": "https://github.com/HiAPIAI/hiapi-gpt-image-2-6-skill/issues" },
+  "keywords": ["hiapi", "gpt-image-2-6", "agent-skill", "ai-image-generation", "image-editing", "codex", "claude-code", "flare", "sunburst", "svg", "gif", "mask"],
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "engines": { "node": ">=18" },
+  "bin": {
+    "hiapi-gpt-image-2-6-skill": "./scripts/install.mjs",
+    "hiapi-gpt-image-2-6": "./scripts/hiapi-gpt-image-2-6.mjs",
+    "hiapi-gpt-image-2-6-install": "./scripts/install.mjs",
+    "hiapi-gpt-image-2-6-check": "./scripts/check-config.mjs"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "check:contract": "node scripts/check-config.mjs",
+    "sign": "node scripts/release-sign.mjs",
+    "verify": "node scripts/release-sign.mjs --verify"
+  }
+}

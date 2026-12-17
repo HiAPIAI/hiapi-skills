@@ -10,13 +10,41 @@ Official HiAPI skill directory for AI Agents.
 
 ---
 
-> AI Agent? Start with [llms-install.md](llms-install.md). It tells your agent which skill to install, how to set `HIAPI_API_KEY`, and what to do when a key, balance, quota, or model request fails.
+> AI Agent? Start with [llms-install.md](llms-install.md). It tells your agent how to install bundled skills from this repository or individual skill repos, how to set `HIAPI_API_KEY`, and what to do when a key, balance, quota, or model request fails.
+
+---
+
+## Quick Install (All Core Skills in One Repo)
+
+Install all 8 core HiAPI skills bundled under [`skills/`](skills/) in one step (`hiapi-gpt-image-2-6`, `hiapi-seedance-2-5-video`, `hiapi-seedance-2-0-video`, `hiapi-happyhorse-1-0-video`, `hiapi-video-prompt-generator`, `hiapi-2d-to-3d-video`, `hiapi-hand-painted-animation`, `hiapi-brand-kit`). Standalone `HiAPIAI/hiapi-*-skill` repositories and `skills.json` remain 100% compatible.
+
+### Claude Code Plugin Marketplace
+
+```text
+/plugin marketplace add HiAPIAI/hiapi-skills
+/plugin install hiapi@hiapi
+```
+
+### Skills CLI (`npx skills`)
+
+```bash
+# Install bundled skills from this monorepo
+npx skills add HiAPIAI/hiapi-skills
+
+# Or install a single bundled skill
+npx skills add HiAPIAI/hiapi-skills --skill hiapi-gpt-image-2-6
+```
+
+### Cursor & GitHub CLI
+
+- **Cursor:** Add via **Settings > Rules > Add Rule > Remote Rule (GitHub)** with `HiAPIAI/hiapi-skills` (backed by `.cursor-plugin/marketplace.json`).
+- **GitHub CLI (`gh skill`):** `gh skill install HiAPIAI/hiapi-skills`
 
 ---
 
 ## What Is This?
 
-This is the official directory of HiAPI skills for OpenClaw, Claude Code, Codex, OpenCode, Cursor-style agent workflows, and other tools that can read local skills. It helps you choose the right HiAPI entry point before installing a specific skill.
+This is the official HiAPI Agent Skills monorepo and directory for Claude Code, Cursor, Codex, OpenClaw, OpenCode, and other tools that follow the Agent Skills standard. Install the bundled core skills directly from `HiAPIAI/hiapi-skills`, or browse the directory below to install any individual skill repository.
 
 HiAPI is an AI API platform built for developers: one API, all AI models. These skills package common image and video generation workflows so an AI Agent can call a focused model without guessing endpoints or parameters.
 

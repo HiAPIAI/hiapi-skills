@@ -1,0 +1,11 @@
+{
+  "id": "hiapi-gpt-image-2-6",
+  "version": "1.0.3",
+  "updatePolicy": {
+    "latestVersion": "1.0.3",
+    "minimumVersion": "1.0.3",
+    "updateCommand": "npx -y github:HiAPIAI/hiapi-gpt-image-2-6-skill -y",
+    "notice": "GPT Image 2.6 skill 1.0.3 follows the 2026-12-01 schema and prices: aspect_ratio is omitted unless you pass a ratio (auto is no longer accepted; omitted means 1:1), estimates now bill by framing × billed resolution tier, and the reference-image addon is $0.0066. 1.0.0 added SVG and GIF output, masked local edits, dry-run cost estimates, and signed automatic updates within the 1.x line.",
+    "requiredNotice": "Run GPT Image 2.6 skill 1.0.3 or later: 1.0.2 and earlier send aspect_ratio=auto when no ratio is given, which the API no longer accepts. Automatic updates verify an Ed25519 signature before replacing files; set HIAPI_SKILL_AUTO_UPDATE=off to disable them."
+  }
+}

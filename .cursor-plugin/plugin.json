@@ -1,0 +1,20 @@
+{
+  "name": "hiapi",
+  "version": "1.0.0",
+  "description": "Official HiAPI Agent Skills for GPT Image 2.6, Seedance 2.5, Seedance 2.0, HappyHorse 1.0, video prompt direction, 2D-to-3D animation, hand-painted animation, and brand kits.",
+  "author": {
+    "name": "HiAPI",
+    "url": "https://hiapi.ai"
+  },
+  "keywords": [
+    "hiapi",
+    "agent-skills",
+    "image-generation",
+    "video-generation",
+    "gpt-image-2.6",
+    "seedance-2.5",
+    "seedance-2.0",
+    "happyhorse-1.0",
+    "ai-api"
+  ]
+}

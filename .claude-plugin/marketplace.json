@@ -1,0 +1,15 @@
+{
+  "$schema": "https://code.claude.com/schemas/marketplace.json",
+  "name": "hiapi",
+  "owner": {
+    "name": "HiAPI",
+    "url": "https://hiapi.ai"
+  },
+  "plugins": [
+    {
+      "name": "hiapi",
+      "source": "./",
+      "description": "Official HiAPI Agent Skills for image generation, video generation, animation, brand kits, and prompt direction."
+    }
+  ]
+}

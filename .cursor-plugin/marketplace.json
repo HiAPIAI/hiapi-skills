@@ -1,0 +1,13 @@
+{
+  "name": "hiapi",
+  "owner": {
+    "name": "HiAPI"
+  },
+  "plugins": [
+    {
+      "name": "hiapi",
+      "source": "./",
+      "description": "Official HiAPI Agent Skills for image generation, video generation, animation, brand kits, and prompt direction."
+    }
+  ]
+}
